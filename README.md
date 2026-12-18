@@ -1,66 +1,134 @@
 # AORBO TREKS — Vendor Management Admin Panel
 
-A production-oriented Vendor Management Admin Dashboard for **Aorbo Treks**, built with **React 18, Vite, Tailwind CSS, React Router v6, Framer Motion, Recharts, Lucide React, Vitest, and Playwright + Axe**.
+A **frontend-only** Vendor Management Admin Platform for **Aorbo Treks** (an Indian Himalayan trekking and adventure travel marketplace), built with **React 18, Vite, JavaScript (ES6+), Tailwind CSS, React Router DOM v6, Framer Motion, Lucide React, Recharts, Vitest, and Playwright + Axe**.
+
+> **Frontend-Only Architecture**: There is no backend server or external database. All vendor records, bookings, treks, financial settlements, role simulation, notifications, and audit histories operate purely in the browser using local JavaScript mock datasets (`src/data/`), async simulation (`src/services/`), and `localStorage` / `sessionStorage` persistence.
 
 ---
 
 ## 1. Installation & Run Instructions
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start development server
+# 2. Start the development server
 npm run dev
 
-# Build production bundle
+# 3. Build production bundle
 npm run build
 
-# Run unit tests (Vitest)
+# 4. Preview production build locally
+npm run preview
+
+# 5. Run unit tests (Vitest)
 npm run test:run
 
-# Run end-to-end & accessibility tests (Playwright + Axe)
+# 6. Run end-to-end & WCAG 2 AA accessibility tests (Playwright + Axe)
 npx playwright install chromium
 npm run test:e2e
 ```
 
 ---
 
-## 2. Feature Completion Checklist
+## 2. Tech Stack & Design System
 
-### Completed Features
-- **Layout & Theme**: Collapsible Himalayan Light Blue (`#E1F0FA`) sidebar, Daylight Sky (`#F0F7FC`) main canvas, crisp white cards (`#FFFFFF`) with `#DCEAF4` borders, Primary Blue (`#328BCB`) & Dark Blue (`#17466B`) actions, `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` typography, authentic Indian Himalayan photography & VP9 WebM video catalog (`src/data/media.js` + `public/media/`), Daylight Blue / Alpine Night theme switcher, global search suggestions, notification center with mark-as-read, vendor quick-preview drawer, booking detail drawer, and toast notifications.
-- **Part A — Vendor Management Dashboard**:
-  - 5 clickable summary cards (`All Vendors`, `Active Vendors`, `Waiting Approval`, `Suspended / Banned`, `Payout Problems`) with active selection highlight.
-  - 400ms debounced search across Business Name, VIN, phone, email, and city.
-  - Status, trek availability (`has_treks`), and sort order (`newest`, `oldest`, `most_bookings`, `most_sales`, `name_asc`) filters.
-  - `Show Test Accounts` switch (disabled by default).
-  - 20 records/page pagination with Previous/Next controls and full URL query parameter persistence (`?search=&status=&has_treks=&sort=&show_test=&page=`).
-  - Non-blocking chunked CSV export across all filtered pages (up to 5,000 records) with formula-injection protection.
-- **Part B — Vendor Profile & 6 Lazy-Loaded Tabs**:
-  - Deep link support via `?id=` and Back navigation preserving exact list query parameters.
-  - Header warnings for payout pauses, active suspensions, banned status, and **Suspension ended** banner with Reactivate option.
-  - Admin actions (`Suspend` with required reason + end date, `Ban` with required reason, `Reactivate`) using accessible Escape-closable modals, duplicate-submit locking, and status badge updates only on API success.
-  - Six independently loaded tabs (`Overview` with Recharts, `Business` with masked KYC/bank details, `Treks`, `Bookings` with 10/page pagination & Upcoming/Past/Cancelled filters, `Money`, and `History`).
-- **Part C — Production-Grade Behavior, IST Money & RBAC**:
-  - Stale response prevention via `AbortController` + monotonic request IDs (`useLatestRequest`).
-  - Strict `Asia/Kolkata` Monday–Sunday weekly grouping independent of browser timezone.
-  - Exact integer-paisa string parsing & Indian Rupee (`₹1,23,456`) formatting; negative recovery lines rendered in red (`#E05252`); failed payouts displayed with failure reasons.
-  - Deep links such as `/vendors?id=101&tab=money&week=2026-10-26` and `/?id=101&tab=money&week=2026-10-26`.
-  - Role-Based Access Control (`ADMIN`, `FINANCE`, `SUPPORT`) with 403 `NoAccessState` handling.
-  - Responsive layout tested down to `360px` width.
-- **Testing**: Vitest unit tests (IST week grouping, UTC midnight boundary, paisa math, INR formatting, masking, history diffs, 403 RBAC) and Playwright E2E + Axe accessibility checks.
+### Core Stack
+- **React 18** & **Vite 5** (code-split routes + manual vendor/motion/chart chunks)
+- **Tailwind CSS** (custom Light Blue & White Himalayan Daylight palette + Alpine Night dark mode)
+- **React Router DOM v6** (URL-synchronized filters, `?id=` profile routing, and deep links)
+- **Framer Motion** (route transitions, staggered tables, counters, sparklines, drawers, modals, tabs, and toasts with `prefers-reduced-motion` support)
+- **Recharts** (Revenue, Booking Activity, Vendor Growth, and Partner Status Mix charts)
+- **Lucide React** (crisp consistent iconography)
+- **Vitest + Testing Library** & **Playwright + @axe-core/playwright**
 
-### Partially Completed / Simulated Notes
-- **Backend & Mock Data**: Powered by an in-memory simulated API (`src/services/api.js`, `src/services/vendorService.js`) with 200–1500ms random latency and ~10% simulated failure rate.
-- **Part D Starter Snippet Note**: Because no external starter snippet file was attached alongside the assessment PDF, core records for vendors `101`, `103`, and `902` (including `902` UTC midnight boundary `2026-10-25T19:00:00Z`, failed payout, negative recovery line, and masked JSON history entry) + 27 fictional vendors were modeled directly from the PDF specification.
-- **Secondary Sidebar Pages**: `Overview`, `Bookings`, `Finance`, `Reports`, `Support`, and `Settings` are all functional and wired to the mock API and RBAC context.
+### Color Tokens (`tailwind.config.js`)
+| Token | Hex | Usage |
+|---|---|---|
+| Main Background | `#F0F7FC` | Application daylight canvas |
+| Sidebar | `#E1F0FA` | Collapsible navigation rail |
+| Primary Blue | `#328BCB` / `#1E6FA8` | Primary actions, active tabs, highlights |
+| Dark Blue | `#17466B` | Headings, hero scrim, badges |
+| Light Blue / Soft Surface | `#D9EEFC` / `#EAF5FC` | Hover states, table headers, pills |
+| White | `#FFFFFF` | Content cards, tables, modals, drawers |
+| Primary / Secondary Text | `#263746` / `#52657A` | High-contrast body and muted metadata |
+| Border | `#DCEAF4` | Subtle 1px card & table dividers |
+| Status (Success / Warning / Danger) | `#249B76` / `#E6A23C` / `#E45C62` | Semantic status pills & financial alerts |
 
 ---
 
-## 3. Designed Fake API Responses
+## 3. Project Structure
 
-All endpoints follow `{ success: true, data: ... }` or `{ success: false, message: "...", statusCode }`:
+```text
+public/
+  favicon.svg
+  media/
+    himalayas-hero.webm        # Local VP9 WebM Himalayan hero footage
+    hero-ladakh.jpg            # 1920px Ladakh landscape fallback/poster
+    treks/*.jpg                # 12 Indian destination & trek photographs
+src/
+  components/
+    charts/                    # Recharts Revenue, Booking, Growth, Status charts
+    common/                    # WelcomeBanner (cinematic hero) & LoginScreen
+    layout/                    # AppLayout, collapsible Sidebar, TopNavbar
+    profile/                   # Overview, Business, Treks, Bookings, Money, History tabs + Drawers/Modals
+    ui/                        # AnimatedCounter, Sparkline, StatusBadge, Drawer, Modal, Tooltip, States, Skeleton
+    vendors/                   # SummaryCards, VendorFilters, VendorTable, VendorQuickPreviewDrawer
+  context/                     # AuthContext, ThemeContext, ToastContext, NotificationContext
+  data/                        # vendors.js, money.js, bookings.js, treksAndHistory.js, media.js
+  hooks/                       # useDebounce.js, useLatestRequest.js
+  pages/                       # Dashboard.jsx, Vendors.jsx, VendorProfile.jsx, Bookings.jsx, Finance.jsx, Reports.jsx, Support.jsx, Settings.jsx, NotFound.jsx
+  services/                    # api.js (latency/failure simulation), vendorService.js (mock CRUD + localStorage)
+  tests/                       # moneyAndDate.test.js, securityAndPermissions.test.js
+  utils/                       # currency.js, date.js, masking.js, historyFormatter.js, permissions.js, csvExport.js, moneyGrouping.js
+e2e/
+  vendor-management.spec.js    # End-to-end flows + Axe WCAG 2 AA checks
+```
+
+---
+
+## 4. Feature Completion Checklist
+
+### Completed Features
+- **Marketplace Overview Dashboard (`/overview`)**:
+  - Live IST clock (`Asia/Kolkata`), reporting date-range selector (`7d`, `30d`, `90d`, `6m`), animated count-up KPIs (`Total Vendors`, `Active Vendors`, `Pending Verification`, `Suspended Vendors`, `Total Bookings`, `Gross Revenue`, `Platform Commission`, `Pending Payouts`, `Failed Payouts`).
+  - Interactive Recharts (`RevenueChart`, `BookingActivityChart`, `VendorGrowthChart`, `VendorStatusPieChart`).
+  - Top Revenue Trekking Partners leaderboard, Featured Himalayan Destination Corridors gallery, Recent Bookings, and Recent Admin Activities.
+- **Part A — Vendor Management Dashboard (`/vendors`)**:
+  - 5 clickable summary cards (`All Vendors`, `Active Vendors`, `Waiting Approval`, `Suspended / Banned`, `Payout Problems`) with animated counters and mini-sparklines.
+  - 400ms debounced search across Business Name, VIN, phone, email, and city.
+  - Status, trek availability (`has_treks`), and sort order (`newest`, `oldest`, `most_bookings`, `most_sales`, `name_asc`) filters.
+  - `Show Test Accounts` toggle (disabled by default).
+  - 20 vendors per page pagination with Previous/Next controls and full URL query persistence (`?search=&status=&has_treks=&sort=&show_test=&page=`).
+  - Non-blocking chunked CSV export across all filtered pages up to 5,000 records with CSV formula-injection neutralization.
+  - Slide-over **Vendor Quick Preview Drawer** (`Eye` action) for instant partner inspection.
+- **Part B — Vendor Profile (`/vendors?id=`) & Six Lazy-Loaded Tabs**:
+  - Deep links (`?id=101&tab=money&week=2026-10-26` and `/?id=...`) plus `Back to Vendors` navigation restoring exact previous list filters and page.
+  - Profile header with destination cover image, logo, owner name, city/state, VIN, status badge, joined date, payout pause alerts, and **Suspension ended** banner with `Reactivate` action when suspension date has elapsed (e.g., Vendor `103`).
+  - Admin actions (`Suspend` with required reason + end date, `Ban` with required reason, `Reactivate`) with Escape-closable confirmation modals, duplicate-submit locking, toast feedback, and status updates applied only after API success.
+  - Six independently loaded tabs (`Overview`, `Business`, `Treks`, `Bookings`, `Money`, `History`), each with isolated loading skeletons, empty states, error/retry states, and `AbortController` + request-ID stale-response protection.
+  - Clickable booking rows opening the **Booking Detail Drawer**.
+- **Part C — Financial Accuracy, IST Grouping & Frontend RBAC**:
+  - Monday–Sunday weekly grouping strictly in `Asia/Kolkata` regardless of browser timezone.
+  - Integer-paisa parsing (`parseToPaisa`) and Indian Rupee formatting (`₹1,23,456` / `-₹4,250.75`); negative recoveries highlighted in red; failed payouts displayed with reasons.
+  - PII masking (`maskPAN`, `maskAadhaar`, `maskBankAccount`, `redactForLogging`) across Business tab, History diffs, and logging helpers.
+  - Frontend Role-Based Access Control (`ADMIN`, `FINANCE`, `SUPPORT`): `SUPPORT` cannot see Money tab or change status; `FINANCE` can view Money but cannot change status; `ADMIN` has full UI access. Deep links to restricted views trigger 403 `NoAccessState`.
+- **Persistence & Secondary Modules**:
+  - Vendor status updates, audit history entries, notification read states, support ticket resolutions, active role, and theme preference persist across browser reloads in `localStorage`.
+  - Settings page (`/settings`) provides a live Role Switcher, Theme toggle, API failure-rate slider, and **Reset Local Demo State** button.
+  - Global navbar search with live partner suggestions, unread notification counter with **Mark all read**, and functional `Bookings`, `Finance`, `Reports`, and `Support` pages.
+- **Responsiveness & Accessibility**:
+  - Verified across `1920px`, `1440px`, `1366px`, `1024px`, `768px`, `390px`, and `360px` viewports with collapsible sidebar / mobile drawer, keyboard-accessible tables, Escape-closable modals/drawers, and zero serious/critical WCAG 2 AA Axe violations.
+
+### Partially Completed / Simulation Notes
+- **Backend & Persistence Scope**: Simulated purely in browser memory + `localStorage` (`src/services/api.js`, `src/services/vendorService.js`) with 200–1500ms random latency and ~10% simulated transient failures. Frontend role switching is a demo/UX boundary, not server-side authentication.
+- **Part D Starter Snippet Assumption**: Since no external starter snippet file was attached alongside the assessment PDF, core records for vendors `101`, `103`, and `902` (including `902`'s UTC midnight boundary `2026-10-25T19:00:00Z`, failed payout, negative recovery `-4250.75`, and masked JSON history entry) alongside 27 realistic Indian vendors were modeled faithfully from the PDF requirements.
+
+---
+
+## 5. Designed Fake API Responses (`src/services/vendorService.js`)
+
+All async mock service calls (`getVendors`, `getVendorById`, `getVendorOverview`, `getVendorBusiness`, `getVendorTreks`, `getVendorBookings`, `getVendorMoney`, `getVendorHistory`, `updateVendorStatus`) return `{ success: true, data }` or `{ success: false, message, statusCode }`:
 
 - **`GET /api/admin/vendors/:id/overview`**
   ```json
@@ -78,12 +146,13 @@ All endpoints follow `{ success: true, data: ... }` or `{ success: false, messag
     }
   }
   ```
-- **`GET /api/admin/vendors/:id/business`** (PII pre-masked at API boundary)
+- **`GET /api/admin/vendors/:id/business`** *(PII pre-masked at service boundary)*
   ```json
   {
     "success": true,
     "data": {
       "businessName": "Sahyadri Ridge Trekkers",
+      "contactPerson": "Saurabh Joshi",
       "kycStatus": "RE_VERIFICATION_REQUIRED",
       "panMasked": "••••••024M",
       "aadhaarMasked": "XXXX XXXX 9021",
@@ -103,8 +172,9 @@ All endpoints follow `{ success: true, data: ... }` or `{ success: false, messag
     "data": [
       {
         "id": "TRK-101-1",
-        "name": "Hampta Pass & Chandratal Traverse",
+        "name": "Hampta Pass Trek",
         "location": "Manali → Lahaul, Himachal Pradesh",
+        "image": "/media/treks/hampta-pass.jpg",
         "pricePaisa": 1249900,
         "approvalStatus": "APPROVED",
         "departureCount": 18,
@@ -118,7 +188,16 @@ All endpoints follow `{ success: true, data: ... }` or `{ success: false, messag
   {
     "success": true,
     "data": {
-      "items": [{ "id": "BK-101-U001", "customerName": "Priya Nair", "amountPaisa": 1275000, "status": "CONFIRMED" }],
+      "items": [
+        {
+          "id": "AT-101-U001",
+          "customerName": "Priya Verma",
+          "trekName": "Bhrigu Lake Trek",
+          "amountPaisa": 1275000,
+          "bookingDate": "2026-12-16T09:00:00Z",
+          "status": "CONFIRMED"
+        }
+      ],
       "counts": { "upcoming": 14, "past": 13, "cancelled": 5 },
       "page": 1,
       "limit": 10,
@@ -133,7 +212,7 @@ All endpoints follow `{ success: true, data: ... }` or `{ success: false, messag
     "data": [
       {
         "id": "HIST-902-03",
-        "actorName": "Ananya Rao (Finance Ops)",
+        "actorName": "Ananya Singh (Finance Ops)",
         "actorRole": "FINANCE",
         "action": "Payout Hold & Bank Re-verification Triggered",
         "changedAt": "2026-10-30T09:00:00Z",
@@ -146,62 +225,55 @@ All endpoints follow `{ success: true, data: ... }` or `{ success: false, messag
 
 ---
 
-## 4. Part E — `MoneyWeeks` Bug Review & Fixes
+## 6. Part E — `MoneyWeeks` Bug Review & Fixes
 
-Below is the audit of the standard `MoneyWeeks` failure modes specified in Part E of the assessment PDF, how each manifests on Part D records, and how our implementation (`src/utils/date.js`, `src/utils/currency.js`, `src/utils/moneyGrouping.js`, `src/components/profile/MoneyTab.jsx`) resolves them:
+Audit of the `MoneyWeeks` defect classes specified in Part E of the assessment PDF, with impact, Part D demonstration record, and fix implemented in `src/utils/date.js`, `src/utils/currency.js`, `src/utils/moneyGrouping.js`, and `src/components/profile/MoneyTab.jsx`:
 
 1. **Request Lifecycle / Stale Responses & Missing Cleanup**
-   - *What goes wrong*: Switching rapidly between vendors (`101` → `902`) or tabs without an `AbortController` or request-sequence guard allows a slower earlier response to overwrite newer data on screen.
-   - *Part D Example*: Navigating from Vendor `101` (slow 1400ms response) to Vendor `902` (fast 250ms response) displays `101`'s healthy payouts under `902`'s header.
-   - *Fix*: `useLatestRequest` / `tabReqRef` tracks a monotonic `requestId` and aborts superseded requests on unmount or dependency change.
-
+   - *Impact*: Rapidly switching vendors (`101` → `902`) or tabs without aborting/sequencing lets a slow response overwrite newer UI state.
+   - *Part D Example*: Slow response for Vendor `101` (1400ms) arriving after fast response for Vendor `902` (250ms).
+   - *Recommended Fix*: Cancel superseded requests with `AbortController` and ignore responses whose `requestId` does not match the latest ref (`useLatestRequest`).
 2. **Missing `useEffect` Dependencies**
-   - *What goes wrong*: Fetching inside `useEffect(() => { loadMoney(); }, [])` omits `vendorId`, `role`, or `week`, causing stale closures when deep-linking or switching roles.
-   - *Part D Example*: Switching role from `ADMIN` to `SUPPORT` on Vendor `902` continues displaying restricted financial rows instead of triggering a 403 check.
-   - *Fix*: Include `vendorId` and `role` in effect dependencies and track `loadedKey = "${tabKey}-${role}"`.
-
+   - *Impact*: Omitting `vendorId`, `role`, or `week` in `useEffect` leaves stale closures on role switches or deep links.
+   - *Part D Example*: Switching from `ADMIN` to `SUPPORT` on Vendor `902` Money tab would keep displaying financial rows instead of enforcing 403.
+   - *Recommended Fix*: Include `vendorId` and `role` in effect dependencies and track `loadedKey = "${tabKey}-${role}"`.
 3. **Empty / Nullish Data Handling**
-   - *What goes wrong*: Calling `.reduce()` or `Object.entries()` directly on `undefined` / `null` money arrays crashes the tab for newly onboarded partners.
-   - *Part D Example*: Vendors in `waiting` status (`107`, `110`, `117`) with 0 bookings/payouts.
-   - *Fix*: Guard with `Array.isArray(records)` and render an accessible `EmptyState`.
-
-4. **Date / Timezone Logic Using Local Browser Timezone**
-   - *What goes wrong*: Using `new Date(ts).getDay()` or `getDate()` relies on the machine's local timezone (e.g., UTC or PST in CI/cloud runners) instead of `Asia/Kolkata` (+05:30).
-   - *Part D Example*: Vendor `902` record `PAY-902-01` has `tripDate: "2026-10-25T19:00:00Z"`. In UTC this is **Sunday, 25 Oct 2026**, whereas in IST it is **Monday, 26 Oct 2026 00:30 AM**.
-   - *Fix*: `getISTParts()` extracts calendar components using `Intl.DateTimeFormat(..., { timeZone: 'Asia/Kolkata' })`.
-
-5. **Monday–Sunday Week Boundary Off-by-One (`getDay() === 0` Bug)**
-   - *What goes wrong*: JavaScript `getDay()` returns `0` for Sunday; subtracting `day - 1` yields `-1` (shifting Sunday into the *next* week or wrong date).
-   - *Part D Example*: `PAY-101-03` (`2026-11-01T17:45:00Z` → Sunday 11:15 PM IST) must stay inside Monday week `2026-10-26`, not spill into `2026-11-02`.
-   - *Fix*: `const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;` in `getISTWeekStartKey()`.
-
-6. **Numeric Strings Concatenated or Float-Rounded**
-   - *What goes wrong*: Using `+` on API string amounts (`"18450.50" + "24600.00"`) concatenates strings (`"18450.5024600.00"`), or `parseFloat(val) * 100` suffers IEEE-754 drift (`19.99 * 100 = 1998.9999999999998`).
-   - *Part D Example*: Vendor `902` lines `"18450.50"`, `"15498.41"`, and `"-4250.75"`.
-   - *Fix*: `parseToPaisa()` parses whole and fractional digits using integer string slicing and half-up rounding, keeping all arithmetic in integer paisa.
-
+   - *Impact*: Calling `.reduce()` or `.map()` on `null`/`undefined` crashes the Money tab for newly onboarded vendors.
+   - *Part D Example*: `waiting` vendors (`107`, `110`, `117`, `122`, `128`) with zero money records.
+   - *Recommended Fix*: Guard with `Array.isArray(records)` and render `EmptyState`.
+4. **Local Browser Timezone Instead of `Asia/Kolkata`**
+   - *Impact*: `new Date(ts).getDay()` / `getDate()` uses the host computer's timezone (e.g., UTC or PST), shifting midnight IST transactions into the wrong day/week.
+   - *Part D Example*: Vendor `902` record `PAY-902-01` (`2026-10-25T19:00:00Z`) is Sunday Oct 25 in UTC, but **Monday 26 Oct 2026 00:30 AM IST**.
+   - *Recommended Fix*: Extract calendar parts with `Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', ... })` in `getISTParts()`.
+5. **Monday–Sunday Week Boundary (`getDay() === 0` Off-by-One)**
+   - *Impact*: JS `getDay()` returns `0` for Sunday; `day - 1` produces `-1`, placing Sunday transactions in the wrong week.
+   - *Part D Example*: `PAY-101-03` (`2026-11-01T17:45:00Z`, Sunday 11:15 PM IST) must belong to Monday week `2026-10-26`, not `2026-11-02`.
+   - *Recommended Fix*: Compute `const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;` in `getISTWeekStartKey()`.
+6. **Numeric Strings Concatenated or IEEE-754 Float Drift**
+   - *Impact*: Adding string fields (`"18450.50" + "24600.00"`) concatenates strings, and `Number(s) * 100` drifts on binary floats (`19.99 * 100 = 1998.9999999999998`).
+   - *Part D Example*: Vendor `902` monetary strings `"18450.50"`, `"15498.41"`, `"-4250.75"`.
+   - *Recommended Fix*: Parse decimal strings via integer string slicing & half-up rounding in `parseToPaisa()` and perform all totals in integer paisa.
 7. **Aggregation & Negative Recovery Sign Errors**
-   - *What goes wrong*: Filtering out negative numbers or using `Math.abs()` hides customer refund recoveries and inflates net payout totals.
-   - *Part D Example*: Vendor `902` line `PAY-902-03` (`netAmount: "-4250.75"`, `entryType: "recovery"`).
-   - *Fix*: Sum signed `netPaisa` directly (`15498.41 + 20664.00 - 4250.75 = 31911.66`), highlight negative rows in red (`#E05252`), and render `-₹4,250.75`.
-
-8. **Unsafe Rendering & Unmasked PII**
-   - *What goes wrong*: Injecting vendor-supplied failure/history text via `dangerouslySetInnerHTML` risks XSS, and dumping raw `before`/`after` JSON exposes PAN, Aadhaar, and bank account numbers.
+   - *Impact*: Stripping signs or using `Math.abs()` hides negative refund recoveries and overstates weekly net payouts.
+   - *Part D Example*: Vendor `902` recovery line `PAY-902-03` (`netAmount: "-4250.75"`, `entryType: "recovery"`).
+   - *Recommended Fix*: Sum signed `netPaisa` (`15498.41 + 20664.00 - 4250.75 = 31911.66`), render negative amounts in red (`-₹4,250.75`), and surface `recoveryReason` / `failureReason`.
+8. **Unsafe Rendering & Unmasked Sensitive Data**
+   - *Impact*: Using `dangerouslySetInnerHTML` risks XSS, and rendering raw `before`/`after` JSON exposes PAN, Aadhaar, and bank account numbers.
    - *Part D Example*: Vendor `902` history entry `HIST-902-03` containing `bank_account` and `aadhaar_number`.
-   - *Fix*: Render all text via React JSX auto-escaping and pass history diffs through `formatHistoryDiff()` + `maskSensitiveValue()`.
-
+   - *Recommended Fix*: Render via JSX text nodes and pass history payloads through `formatHistoryDiff()` + `maskSensitiveValue()`.
 9. **React List Keys Using Array Index**
-   - *What goes wrong*: Using `key={index}` on expandable week accordions or sorted trip rows causes wrong accordion expand/collapse states when data updates or sorts.
-   - *Part D Example*: Deep-linking `?week=2026-10-26` or re-sorting trips inside a week.
-   - *Fix*: Key weeks by `week.weekStartKey` and rows by `item.id`.
+   - *Impact*: Keying expandable accordions or trip rows by `index` corrupts expand/collapse state on re-sort or deep link.
+   - *Part D Example*: Deep link `?id=101&tab=money&week=2026-10-26`.
+   - *Recommended Fix*: Key week sections by `week.weekStartKey` and trip rows by `item.id`.
 
 ---
 
-## 5. Implementation Decisions, AI Tools & Hours
+## 7. Implementation Decisions, Media Licensing, AI Tools & Hours
 
-- **Architectural Decisions**:
-  - Kept all monetary math in integer paisa (`src/utils/currency.js`) and all calendar boundaries in `Asia/Kolkata` (`src/utils/date.js`).
-  - Pre-masked sensitive identity/bank fields at the API boundary (`src/services/vendorService.js`) and redacted logs (`redactForLogging`) so raw PII never enters UI state.
-  - Preserved list search/filter query parameters across profile visits via router state + `sessionStorage` fallback so `Back to Vendors` returns to the exact filtered page.
-- **AI Tools Used**: Gemini coding assistant for scaffolding, motion design implementation, unit/E2E test authoring, and documentation.
-- **Development Hours**: ~4.5 hours.
+- **Media Assets (`public/media/` & `src/data/media.js`)**: All 13 Indian destination photos (`hero-ladakh.jpg`, `kedarkantha.jpg`, `hampta-pass.jpg`, `valley-of-flowers.jpg`, `spiti-valley.jpg`, `pangong-lake.jpg`, `munnar.jpg`, `tawang.jpg`, `kanchenjunga.jpg`, `rishikesh.jpg`, `nainital.jpg`, `shillong.jpg`, `goechala.jpg`) and `himalayas-hero.webm` were sourced from Wikimedia Commons and stored locally so there are zero external hotlink/CORS failures. Video mounting is deferred 200ms after initial paint so LCP and `window.load` remain fast.
+- **Independent Decisions**:
+  - Pre-masked PAN, Aadhaar, and bank account numbers at the mock API boundary (`fetchVendorBusiness`) and provided `redactForLogging` so unmasked PII never enters UI state or logs.
+  - Preserved list filter/page query parameters across profile visits via router state + `sessionStorage` so `Back to Vendors` restores the exact previous view.
+  - Selected `#1E6FA8` / `#17466B` for white-text primary buttons alongside `#328BCB` / `#D9EEFC` accents so all interactive controls pass WCAG 2 AA contrast (>= 4.5:1) verified by Axe.
+- **AI Tools Used**: Gemini coding assistant for architecture scaffolding, Light Blue UI/UX redesign, motion engineering, unit/E2E test authoring, and documentation.
+- **Total Development Hours**: ~6.5 hours.
