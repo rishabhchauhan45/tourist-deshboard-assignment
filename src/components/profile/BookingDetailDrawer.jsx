@@ -18,65 +18,65 @@ export function BookingDetailDrawer({ booking, onClose }) {
       {booking && (
         <div className="space-y-5">
           {photo && (
-            <div className="relative h-32 w-full overflow-hidden rounded-lg border border-[#DCEAF4] dark:border-[#1F496B]">
+            <div className="relative h-32 w-full overflow-hidden rounded-2xl border border-[#E6ECF5] dark:border-[#1E2B45]">
               <img src={photo.src} alt={booking.trekName} className="h-full w-full object-cover object-center" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#17466B]/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3">
                 <StatusBadge status={booking.status} />
               </div>
             </div>
           )}
 
-          <div className="rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] p-4 dark:border-[#1F496B] dark:bg-[#0D1A26]">
+          <div className="rounded-2xl border border-[#E6ECF5] bg-[#F3F5FA] p-4 dark:border-[#1E2B45] dark:bg-[#0B1220]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#52657A] dark:text-[#9EC6E6]">
+              <span className="text-xs font-semibold text-[#52627A] dark:text-[#94A3B8]">
                 Total Paid (INR)
               </span>
-              <IndianRupee className="h-4 w-4 text-[#328BCB]" />
+              <IndianRupee className="h-4 w-4 text-[#3B5BDB]" />
             </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[#17466B] dark:text-white">
+            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#3B5BDB] dark:text-white">
               {formatINR(booking.amountPaisa, { isPaisa: true })}
             </div>
           </div>
 
-          <dl className="space-y-3 rounded-lg border border-[#DCEAF4] p-4 text-xs dark:border-[#1F496B]">
+          <dl className="space-y-3 rounded-2xl border border-[#E6ECF5] p-4 text-xs dark:border-[#1E2B45]">
             <div className="flex items-center justify-between gap-2">
-              <dt className="flex items-center gap-1.5 text-[#52657A] dark:text-[#9EC6E6]">
+              <dt className="flex items-center gap-1.5 text-[#52627A] dark:text-[#94A3B8]">
                 <User className="h-3.5 w-3.5" /> Lead Trekker
               </dt>
-              <dd className="font-semibold text-[#263746] dark:text-white">{booking.customerName}</dd>
+              <dd className="font-semibold text-[#0F172A] dark:text-white">{booking.customerName}</dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="flex items-center gap-1.5 text-[#52657A] dark:text-[#9EC6E6]">
+              <dt className="flex items-center gap-1.5 text-[#52627A] dark:text-[#94A3B8]">
                 <Phone className="h-3.5 w-3.5" /> Masked Contact
               </dt>
-              <dd className="font-mono text-[#263746] dark:text-[#EAF5FC]">{booking.customerPhone}</dd>
+              <dd className="font-mono text-[#0F172A] dark:text-[#EAF0FA]">{booking.customerPhone}</dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="flex items-center gap-1.5 text-[#52657A] dark:text-[#9EC6E6]">
+              <dt className="flex items-center gap-1.5 text-[#52627A] dark:text-[#94A3B8]">
                 <Users className="h-3.5 w-3.5" /> Group Size
               </dt>
-              <dd className="font-semibold text-[#263746] dark:text-white">
+              <dd className="font-semibold text-[#0F172A] dark:text-white">
                 {booking.seats} {booking.seats === 1 ? 'Trekker' : 'Trekkers'}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="flex items-center gap-1.5 text-[#52657A] dark:text-[#9EC6E6]">
+              <dt className="flex items-center gap-1.5 text-[#52627A] dark:text-[#94A3B8]">
                 <MapPin className="h-3.5 w-3.5" /> Expedition
               </dt>
-              <dd className="text-right font-medium text-[#263746] dark:text-[#EAF5FC]">{booking.trekName}</dd>
+              <dd className="text-right font-medium text-[#0F172A] dark:text-[#EAF0FA]">{booking.trekName}</dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="flex items-center gap-1.5 text-[#52657A] dark:text-[#9EC6E6]">
+              <dt className="flex items-center gap-1.5 text-[#52627A] dark:text-[#94A3B8]">
                 <Calendar className="h-3.5 w-3.5" /> Booked (IST)
               </dt>
-              <dd className="text-[#263746] dark:text-[#EAF5FC]">{formatDateTimeIST(booking.bookingDate)}</dd>
+              <dd className="tabular-nums text-[#0F172A] dark:text-[#EAF0FA]">{formatDateTimeIST(booking.bookingDate)}</dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="flex items-center gap-1.5 text-[#52657A] dark:text-[#9EC6E6]">
+              <dt className="flex items-center gap-1.5 text-[#52627A] dark:text-[#94A3B8]">
                 <Calendar className="h-3.5 w-3.5" /> Departure (IST)
               </dt>
-              <dd className="font-semibold text-[#17466B] dark:text-[#D9EEFC]">
+              <dd className="font-semibold tabular-nums text-[#3B5BDB] dark:text-[#C7D2FE]">
                 {formatDateTimeIST(booking.departureDate)}
               </dd>
             </div>

@@ -22,7 +22,7 @@ export function HistoryTab({ data, loading, error, onRetry }) {
     return (
       <div className="space-y-4">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="rounded-xl border border-[#DCEAF4] bg-white p-5 dark:border-[#1F496B] dark:bg-[#122436]">
+          <div key={i} className="rounded-2xl border border-[#E6ECF5] bg-white p-5 dark:border-[#1E2B45] dark:bg-[#121B2E]">
             <Skeleton className="h-4 w-48" />
             <Skeleton className="mt-3 h-3 w-72" />
             <Skeleton className="mt-3 h-12 w-full" />
@@ -47,7 +47,7 @@ export function HistoryTab({ data, loading, error, onRetry }) {
   }
 
   return (
-    <div className="relative space-y-4 pl-7 before:absolute before:bottom-3 before:left-3 before:top-3 before:w-px before:bg-[#C9E1F3] dark:before:bg-[#1F496B]">
+    <div className="relative space-y-4 pl-7 before:absolute before:bottom-3 before:left-3 before:top-3 before:w-px before:bg-[#E6ECF5] dark:before:bg-[#1E2B45]">
       {data.map((entry, idx) => {
         const diffLines = formatHistoryDiff(entry.before, entry.after);
 
@@ -57,45 +57,45 @@ export function HistoryTab({ data, loading, error, onRetry }) {
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, delay: idx * 0.05 }}
-            className="relative rounded-xl border border-[#DCEAF4] bg-white p-5 shadow-card dark:border-[#1F496B] dark:bg-[#122436]"
+            className="relative rounded-2xl border border-[#E6ECF5] bg-white p-5 shadow-card dark:border-[#1E2B45] dark:bg-[#121B2E]"
           >
-            <span className="absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#F0F7FC] bg-[#328BCB] dark:border-[#0D1A26]" />
+            <span className="absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#F3F5FA] bg-[#3B5BDB] dark:border-[#0B1220]" />
 
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17466B] text-xs font-bold text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#3B5BDB] text-xs font-bold text-white">
                   {getInitials(entry.actorName)}
                 </span>
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-[#263746] dark:text-white">
+                  <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-white">
                     {entry.action}
                   </h3>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#52657A] dark:text-[#B5CDE0]">
-                    <span className="font-medium text-[#263746] dark:text-white">{entry.actorName}</span>
-                    <span className="rounded border border-[#DCEAF4] bg-[#F0F7FC] px-1.5 py-0.5 text-[10px] font-semibold text-[#17466B] dark:border-[#1F496B] dark:bg-[#17466B]/40 dark:text-[#D9EEFC]">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#52627A] dark:text-[#94A3B8]">
+                    <span className="font-medium text-[#0F172A] dark:text-white">{entry.actorName}</span>
+                    <span className="rounded-md border border-[#E6ECF5] bg-[#F3F5FA] px-1.5 py-0.5 text-[10px] font-semibold text-[#3B5BDB] dark:border-[#1E2B45] dark:bg-[#3B5BDB]/25 dark:text-[#C7D2FE]">
                       {entry.actorRole}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <time className="text-xs font-medium text-[#52657A] dark:text-[#9EC6E6]">
+              <time className="text-xs font-medium tabular-nums text-[#52627A] dark:text-[#94A3B8]">
                 {formatDateTimeIST(entry.changedAt)}
               </time>
             </div>
 
             {diffLines.length > 0 && (
-              <div className="mt-4 space-y-2 rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] p-3.5 dark:border-[#1F496B] dark:bg-[#0D1A26]">
+              <div className="mt-4 space-y-2 rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] p-3.5 dark:border-[#1E2B45] dark:bg-[#0B1220]">
                 {diffLines.map((line) => (
                   <div key={line.key} className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="min-w-[140px] font-semibold text-[#52657A] dark:text-[#9EC6E6]">
+                    <span className="min-w-[140px] font-semibold text-[#52627A] dark:text-[#94A3B8]">
                       {line.label}:
                     </span>
-                    <span className="rounded border border-[#DCEAF4] bg-white px-2 py-0.5 font-mono text-[11px] text-[#52657A] line-through decoration-rose-400/70 dark:border-[#1F496B] dark:bg-[#122436] dark:text-[#9EC6E6]">
+                    <span className="rounded-md border border-[#E6ECF5] bg-white px-2 py-0.5 font-mono text-[11px] text-[#52627A] line-through decoration-rose-400/70 dark:border-[#1E2B45] dark:bg-[#121B2E] dark:text-[#94A3B8]">
                       {line.beforeDisplay}
                     </span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-[#52657A]" />
-                    <span className="rounded border border-[#B4D8F2] bg-[#D9EEFC] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#17466B] dark:border-[#328BCB] dark:bg-[#17466B] dark:text-white">
+                    <ArrowRight className="h-3 w-3 shrink-0 text-[#52627A]" />
+                    <span className="rounded-md border border-[#C7D2FE] bg-[#EEF2FF] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#3B5BDB] dark:border-[#3B5BDB]/50 dark:bg-[#3B5BDB]/30 dark:text-white">
                       {line.afterDisplay}
                     </span>
                   </div>

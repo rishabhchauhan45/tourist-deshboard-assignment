@@ -29,7 +29,7 @@ export function Tooltip({ label, children, side = 'right' }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className={`pointer-events-none absolute z-50 whitespace-nowrap rounded-md bg-[#17466B] px-2.5 py-1 text-[11px] font-medium text-white shadow-card ${posClass}`}
+            className={`pointer-events-none absolute z-50 whitespace-nowrap rounded-lg bg-[#0F172A] px-2.5 py-1 text-[11px] font-medium text-white shadow-card dark:bg-[#1E2B45] ${posClass}`}
           >
             {label}
           </motion.span>

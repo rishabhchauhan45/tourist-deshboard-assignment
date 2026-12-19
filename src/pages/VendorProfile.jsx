@@ -264,7 +264,7 @@ export default function VendorProfile({ vendorId }) {
         <button
           type="button"
           onClick={handleBackToList}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#DCEAF4] bg-white px-3.5 py-2 text-xs font-semibold text-[#263746] shadow-sm transition hover:border-[#328BCB] hover:bg-[#EAF5FC] dark:border-[#1F496B] dark:bg-[#122436] dark:text-[#EAF5FC]"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#E6ECF5] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] shadow-sm transition hover:border-[#3B5BDB] hover:bg-[#EEF2FF] hover:text-[#3B5BDB] dark:border-[#1E2B45] dark:bg-[#121B2E] dark:text-[#EAF0FA]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Vendors
@@ -272,9 +272,9 @@ export default function VendorProfile({ vendorId }) {
       </div>
 
       {vendorLoading ? (
-        <div className="rounded-xl border border-[#DCEAF4] bg-white p-6 dark:border-[#1F496B] dark:bg-[#122436]">
+        <div className="rounded-2xl border border-[#E6ECF5] bg-white p-6 dark:border-[#1E2B45] dark:bg-[#121B2E]">
           <div className="flex items-center gap-4">
-            <Skeleton className="h-14 w-14 rounded-xl" />
+            <Skeleton className="h-14 w-14 rounded-2xl" />
             <div className="space-y-2">
               <Skeleton className="h-6 w-56" />
               <Skeleton className="h-4 w-40" />
@@ -288,9 +288,9 @@ export default function VendorProfile({ vendorId }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="overflow-hidden rounded-xl border border-white/70 bg-white/95 shadow-card backdrop-blur-sm dark:border-white/10 dark:bg-[#111C2E]/95"
+          className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-white shadow-card dark:border-[#1E2B45] dark:bg-[#121B2E]"
         >
-          <div className="relative h-24 w-full overflow-hidden bg-[#17466B] sm:h-28">
+          <div className="relative h-24 w-full overflow-hidden bg-[#1E2B45] sm:h-28">
             <img
               src={vendor.coverPhoto || HERO_MEDIA.dashboardPoster}
               alt={`${vendor.city} mountain landscape`}
@@ -298,7 +298,7 @@ export default function VendorProfile({ vendorId }) {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#17466B]/85 via-[#17466B]/40 to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/35 to-transparent"
             />
           </div>
 
@@ -306,7 +306,7 @@ export default function VendorProfile({ vendorId }) {
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-start gap-4">
                 <div
-                  className="relative z-10 -mt-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-2 border-white text-base font-bold text-white shadow-md dark:border-[#122436] sm:h-16 sm:w-16 sm:text-lg"
+                  className="relative z-10 -mt-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white text-base font-bold text-white shadow-md dark:border-[#121B2E] sm:h-16 sm:w-16 sm:text-lg"
                   style={{ backgroundColor: vendor.logoColor }}
                 >
                   {vendor.logoInitials}
@@ -314,40 +314,40 @@ export default function VendorProfile({ vendorId }) {
 
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h1 className="font-display text-xl font-bold tracking-tight text-[#263746] dark:text-white sm:text-2xl">
+                    <h1 className="font-display text-xl font-bold tracking-tight text-[#0F172A] dark:text-white sm:text-2xl">
                       {vendor.businessName}
                     </h1>
                     <StatusBadge status={vendor.status} size="md" pulse={vendor.status === 'active'} />
                     {vendor.isTestAccount && (
-                      <span className="rounded bg-[#D9EEFC] px-2 py-0.5 text-xs font-semibold text-[#17466B] dark:bg-[#17466B] dark:text-[#D9EEFC]">
+                      <span className="rounded-lg bg-[#EEF2FF] px-2 py-0.5 text-xs font-semibold text-[#3B5BDB] dark:bg-[#3B5BDB]/30 dark:text-[#C7D2FE]">
                         Test Account
                       </span>
                     )}
                   </div>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#52657A] dark:text-[#B5CDE0]">
-                    <span className="font-mono font-semibold text-[#17466B] dark:text-[#D9EEFC]">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#52627A] dark:text-[#CBD5E1]">
+                    <span className="font-mono font-semibold text-[#3B5BDB] dark:text-[#C7D2FE]">
                       {vendor.vin}
                     </span>
                     {vendor.contactPerson && (
                       <span className="inline-flex items-center gap-1">
-                        <User className="h-3.5 w-3.5 text-[#328BCB]" />
+                        <User className="h-3.5 w-3.5 text-[#3B5BDB] dark:text-[#93B4FF]" />
                         {vendor.contactPerson}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-[#328BCB]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#3B5BDB] dark:text-[#93B4FF]" />
                       {vendor.city}, {vendor.state}
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-[#52657A]" />
+                    <span className="inline-flex items-center gap-1 tabular-nums">
+                      <Calendar className="h-3.5 w-3.5 text-[#52627A] dark:text-[#94A3B8]" />
                       Joined {formatDateIST(vendor.joinedAt)}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 border-t border-[#DCEAF4] pt-3 lg:border-t-0 lg:border-l lg:pl-5 lg:pt-0 dark:border-[#1F496B]">
+              <div className="flex flex-wrap items-center gap-2 border-t border-[#E6ECF5] pt-3 lg:border-t-0 lg:border-l lg:pl-5 lg:pt-0 dark:border-[#1E2B45]">
                 {allowStatusActions ? (
                   <>
                     {(vendor.status === 'active' || vendor.status === 'waiting') && (
@@ -358,7 +358,7 @@ export default function VendorProfile({ vendorId }) {
                           setStatusError('');
                           setDialogAction('suspend');
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#F4D5A1] bg-[#FEF6E8] px-3.5 py-2 text-xs font-semibold text-[#945D0D] transition hover:bg-[#FDEBD0] disabled:cursor-not-allowed disabled:opacity-50 dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-200"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#F4D5A1] bg-[#FEF6E8] px-3.5 py-2 text-xs font-semibold text-[#945D0D] transition hover:bg-[#FDEBD0] disabled:cursor-not-allowed disabled:opacity-50 dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-200"
                       >
                         <ShieldAlert className="h-3.5 w-3.5" />
                         Suspend
@@ -373,7 +373,7 @@ export default function VendorProfile({ vendorId }) {
                           setStatusError('');
                           setDialogAction('ban');
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5C7C9] bg-[#FDEEEF] px-3.5 py-2 text-xs font-semibold text-[#B4232A] transition hover:bg-[#FAD7D9] disabled:cursor-not-allowed disabled:opacity-50 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C7C9] bg-[#FDEEEF] px-3.5 py-2 text-xs font-semibold text-[#B4232A] transition hover:bg-[#FAD7D9] disabled:cursor-not-allowed disabled:opacity-50 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
                       >
                         <Ban className="h-3.5 w-3.5" />
                         Ban
@@ -388,7 +388,7 @@ export default function VendorProfile({ vendorId }) {
                           setStatusError('');
                           setDialogAction('reactivate');
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E6FA8] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#17466B] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="btn-alpine-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Reactivate
@@ -396,7 +396,7 @@ export default function VendorProfile({ vendorId }) {
                     )}
                   </>
                 ) : (
-                  <span className="rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] px-3 py-1.5 text-xs font-medium text-[#52657A] dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#B5CDE0]">
+                  <span className="rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] px-3 py-1.5 text-xs font-medium text-[#52627A] dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#CBD5E1]">
                     Status changes restricted to Admin
                   </span>
                 )}
@@ -407,7 +407,7 @@ export default function VendorProfile({ vendorId }) {
               {vendor.payoutPaused && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-lg border border-[#F5C7C9] bg-[#FDEEEF] px-4 py-3 text-xs text-[#B4232A] dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#F5C7C9] bg-[#FDEEEF] px-4 py-3 text-xs text-[#B4232A] dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200"
                 >
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
@@ -420,7 +420,7 @@ export default function VendorProfile({ vendorId }) {
               {vendor.status === 'suspended' && (
                 <div
                   role="alert"
-                  className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3 text-xs ${
+                  className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${
                     suspensionEnded
                       ? 'border-[#F4D5A1] bg-[#FEF6E8] text-[#945D0D] dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200'
                       : 'border-[#F5C7C9] bg-[#FDEEEF] text-[#B4232A] dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200'
@@ -444,7 +444,7 @@ export default function VendorProfile({ vendorId }) {
                         setStatusError('');
                         setDialogAction('reactivate');
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E6FA8] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#17466B]"
+                      className="btn-alpine-primary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-white transition"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Reactivate Partner
@@ -456,7 +456,7 @@ export default function VendorProfile({ vendorId }) {
               {vendor.status === 'banned' && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-lg border border-[#DCEAF4] bg-[#EAF5FC] px-4 py-3 text-xs text-[#263746] dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#EAF5FC]"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] px-4 py-3 text-xs text-[#0F172A] dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#EAF0FA]"
                 >
                   <Ban className="mt-0.5 h-4 w-4 shrink-0 text-[#B4232A]" />
                   <div>
@@ -469,7 +469,7 @@ export default function VendorProfile({ vendorId }) {
             <div
               role="tablist"
               aria-label="Vendor profile sections"
-              className="-mx-1 mt-5 flex gap-1 overflow-x-auto border-t border-[#DCEAF4] px-1 pt-1 dark:border-[#1F496B]"
+              className="-mx-1 mt-5 flex gap-1 overflow-x-auto border-t border-[#E6ECF5] px-1 pt-1 dark:border-[#1E2B45]"
             >
               {visibleTabs.map((tab) => {
                 const Icon = tab.icon;
@@ -481,15 +481,15 @@ export default function VendorProfile({ vendorId }) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleSelectTab(tab.key)}
-                    className={`relative inline-flex shrink-0 items-center gap-2 rounded-t-lg px-3.5 py-3 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#328BCB] ${
+                    className={`relative inline-flex shrink-0 items-center gap-2 rounded-t-xl px-3.5 py-3 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3B5BDB] ${
                       isActive
-                        ? 'text-[#17466B] dark:text-white'
-                        : 'text-[#52657A] hover:bg-[#EAF5FC]/70 hover:text-[#17466B] dark:text-[#B5CDE0] dark:hover:bg-[#17466B]/35'
+                        ? 'text-[#3B5BDB] dark:text-white'
+                        : 'text-[#52627A] hover:bg-[#F3F5FA] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:bg-[#1E2B45]/50'
                     }`}
                   >
                     <Icon
                       className={`h-3.5 w-3.5 ${
-                        isActive ? 'text-[#328BCB] dark:text-[#D9EEFC]' : ''
+                        isActive ? 'text-[#3B5BDB] dark:text-[#93B4FF]' : ''
                       }`}
                     />
                     <span>{tab.label}</span>
@@ -497,7 +497,7 @@ export default function VendorProfile({ vendorId }) {
                       <motion.span
                         layoutId="profile-tab-underline"
                         transition={{ type: 'spring', stiffness: 440, damping: 34 }}
-                        className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#1E6FA8] dark:bg-[#328BCB]"
+                        className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#3B5BDB] dark:bg-[#93B4FF]"
                       />
                     )}
                   </button>

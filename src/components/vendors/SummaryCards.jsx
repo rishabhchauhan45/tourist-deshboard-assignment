@@ -10,10 +10,10 @@ const CARD_DEFS = [
     hint: 'Full partner directory',
     delta: '+4.2% MoM',
     icon: Compass,
-    activeRing: 'border-[#1E6FA8] ring-2 ring-[#328BCB]/30 dark:border-[#328BCB]',
-    activeTint: 'bg-[#EAF5FC]/95 dark:bg-[#17466B]/45',
-    iconBg: 'bg-[#D9EEFC] text-[#17466B] dark:bg-[#17466B] dark:text-[#D9EEFC]',
-    sparkColor: '#328BCB',
+    activeRing: 'border-[#3B5BDB] ring-2 ring-[#3B5BDB]/25 dark:border-[#3B5BDB]',
+    activeTint: 'bg-[#EEF2FF]/75 dark:bg-[#3B5BDB]/20',
+    iconBg: 'bg-[#EEF2FF] text-[#3B5BDB] dark:bg-[#3B5BDB]/25 dark:text-[#C7D2FE]',
+    sparkColor: '#3B5BDB',
     points: [18, 21, 20, 24, 26, 27, 28],
   },
   {
@@ -89,10 +89,10 @@ export function SummaryCards({ counts, activeStatus, onSelectStatus, loading }) 
             whileTap={{ scale: 0.98 }}
             onClick={() => onSelectStatus(card.key)}
             aria-pressed={isActive}
-            className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border p-4 text-left shadow-card backdrop-blur-sm transition-shadow duration-200 hover:shadow-card-hover ${
+            className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left shadow-card backdrop-blur-sm transition-shadow duration-200 hover:shadow-card-hover ${
               isActive
                 ? card.activeTint
-                : 'border-white/70 bg-white/95 hover:border-[#B4D8F2] dark:border-white/10 dark:bg-[#111C2E]/95 dark:hover:border-[#328BCB]/45'
+                : 'border-[#E6ECF5] bg-white hover:border-[#C5D2E8] dark:border-[#1E2B45] dark:bg-[#121B2E] dark:hover:border-[#3B5BDB]/50'
             }`}
           >
             {isActive && (
@@ -100,25 +100,25 @@ export function SummaryCards({ counts, activeStatus, onSelectStatus, loading }) 
                 layoutId="vendor-summary-active-ring"
                 aria-hidden="true"
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                className={`pointer-events-none absolute inset-0 rounded-xl border ${card.activeRing}`}
+                className={`pointer-events-none absolute inset-0 rounded-2xl border ${card.activeRing}`}
               />
             )}
 
             <div className="relative z-10 flex w-full items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#52657A] dark:text-[#9EC6E6]">
+              <span className="text-xs font-semibold text-[#52627A] dark:text-[#CBD5E1]">
                 {card.label}
               </span>
-              <span className={`rounded-lg p-1.5 transition-transform duration-200 group-hover:scale-110 ${card.iconBg}`}>
+              <span className={`rounded-xl p-1.5 transition-transform duration-200 group-hover:scale-110 ${card.iconBg}`}>
                 <Icon className="h-4 w-4" />
               </span>
             </div>
 
             <div className="relative z-10 mt-2.5 flex items-end justify-between gap-2">
               <div>
-                <div className="font-mono text-2xl font-bold tracking-tight tabular-nums text-[#263746] dark:text-white">
+                <div className="font-mono text-2xl font-bold tracking-tight tabular-nums text-[#0F172A] dark:text-white">
                   {loading && !counts ? '—' : <AnimatedCounter value={value} />}
                 </div>
-                <span className="mt-1 inline-block rounded bg-white/85 px-1.5 py-0.5 text-[10px] font-semibold text-[#17466B] ring-1 ring-[#DCEAF4] dark:bg-[#17466B]/60 dark:text-[#D9EEFC] dark:ring-white/10">
+                <span className="mt-1 inline-block rounded-full bg-[#F3F5FA] px-2 py-0.5 text-[10px] font-semibold text-[#3B5BDB] ring-1 ring-[#E6ECF5] dark:bg-[#1E2B45] dark:text-[#C7D2FE] dark:ring-[#1E2B45]">
                   {card.delta}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export function SummaryCards({ counts, activeStatus, onSelectStatus, loading }) 
               </div>
             </div>
 
-            <p className="relative z-10 mt-2.5 border-t border-[#DCEAF4]/80 pt-2 text-[11px] text-[#52657A] dark:border-[#1E2F4A] dark:text-[#B5CDE0]">
+            <p className="relative z-10 mt-2.5 border-t border-[#E6ECF5] pt-2 text-[11px] text-[#52627A] dark:border-[#1E2B45] dark:text-[#94A3B8]">
               {card.hint}
             </p>
           </motion.button>

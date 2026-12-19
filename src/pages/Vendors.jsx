@@ -159,9 +159,9 @@ export default function Vendors() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <WelcomeBanner
-        useVideo
+        compact
         title="Vendor Management"
         subtitle="Manage Himalayan trekking partners, verify mountain safety compliance, and oversee marketplace payouts."
       />

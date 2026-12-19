@@ -37,17 +37,17 @@ export function BookingsTab({
               type="button"
               onClick={() => onChangeFilter(f.key)}
               aria-pressed={active}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                 active
-                  ? 'border-[#1E6FA8] bg-[#1E6FA8] text-white'
-                  : 'border-[#DCEAF4] bg-white text-[#263746] hover:bg-[#EAF5FC] dark:border-[#1F496B] dark:bg-[#122436] dark:text-[#EAF5FC] dark:hover:bg-[#17466B]/40'
+                  ? 'border-[#3B5BDB] bg-[#3B5BDB] text-white'
+                  : 'border-[#E6ECF5] bg-white text-[#0F172A] hover:bg-[#F3F5FA] dark:border-[#1E2B45] dark:bg-[#121B2E] dark:text-[#EAF0FA] dark:hover:bg-[#1E2B45]/50'
               }`}
             >
               <span>{f.label}</span>
               {typeof count === 'number' && (
                 <span
-                  className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${
-                    active ? 'bg-white/20 text-white' : 'bg-[#EAF5FC] text-[#17466B] dark:bg-[#17466B] dark:text-[#D9EEFC]'
+                  className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
+                    active ? 'bg-white/20 text-white' : 'bg-[#EEF2FF] text-[#3B5BDB] dark:bg-[#3B5BDB]/30 dark:text-[#C7D2FE]'
                   }`}
                 >
                   {count}
@@ -59,7 +59,7 @@ export function BookingsTab({
       </div>
 
       {loading ? (
-        <div className="rounded-xl border border-[#DCEAF4] bg-white dark:border-[#1F496B] dark:bg-[#122436]">
+        <div className="rounded-2xl border border-[#E6ECF5] bg-white dark:border-[#1E2B45] dark:bg-[#121B2E]">
           <TableSkeleton rows={5} cols={6} />
         </div>
       ) : error ? (
@@ -71,10 +71,10 @@ export function BookingsTab({
           description="There are no bookings matching this filter for this partner."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DCEAF4] bg-white shadow-card dark:border-[#1F496B] dark:bg-[#122436]">
+        <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-white shadow-card dark:border-[#1E2B45] dark:bg-[#121B2E]">
           <div tabIndex={0} role="region" aria-label="Vendor bookings table" className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left text-sm">
-              <thead className="border-b border-[#DCEAF4] bg-[#EAF5FC] text-[11px] font-semibold uppercase tracking-wider text-[#52657A] dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#9EC6E6]">
+              <thead className="border-b border-[#E6ECF5] bg-[#F3F5FA] text-[11px] font-semibold uppercase tracking-wider text-[#52627A] dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#94A3B8]">
                 <tr>
                   <th scope="col" className="py-3.5 pl-5 pr-3">Booking ID</th>
                   <th scope="col" className="px-3 py-3.5">Customer</th>
@@ -84,27 +84,27 @@ export function BookingsTab({
                   <th scope="col" className="py-3.5 pl-3 pr-5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCEAF4] dark:divide-[#1F496B]">
+              <tbody className="divide-y divide-[#E6ECF5] dark:divide-[#1E2B45]">
                 {data.items.map((b) => (
                   <tr
                     key={b.id}
                     onClick={() => setSelectedBooking(b)}
-                    className="cursor-pointer transition hover:bg-[#EAF5FC]/70 dark:hover:bg-[#17466B]/30"
+                    className="cursor-pointer transition hover:bg-[#F3F5FA] dark:hover:bg-[#1E2B45]/40"
                   >
-                    <td className="whitespace-nowrap py-3.5 pl-5 pr-3 font-mono text-xs font-semibold text-[#17466B] dark:text-[#D9EEFC]">
+                    <td className="whitespace-nowrap py-3.5 pl-5 pr-3 font-mono text-xs font-semibold text-[#3B5BDB] dark:text-[#C7D2FE]">
                       {b.id}
                     </td>
                     <td className="px-3 py-3.5">
-                      <div className="font-semibold text-[#263746] dark:text-white">{b.customerName}</div>
-                      <div className="text-xs text-[#52657A] dark:text-[#B5CDE0]">
+                      <div className="font-semibold text-[#0F172A] dark:text-white">{b.customerName}</div>
+                      <div className="text-xs text-[#52627A] dark:text-[#94A3B8]">
                         {b.seats} {b.seats === 1 ? 'trekker' : 'trekkers'} · {b.customerPhone}
                       </div>
                     </td>
-                    <td className="px-3 py-3.5 text-[#263746] dark:text-[#EAF5FC]">{b.trekName}</td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-right font-mono text-xs font-semibold tabular-nums text-[#263746] dark:text-white">
+                    <td className="px-3 py-3.5 text-[#0F172A] dark:text-[#EAF0FA]">{b.trekName}</td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-right font-mono text-xs font-semibold tabular-nums text-[#0F172A] dark:text-white">
                       {formatINR(b.amountPaisa, { isPaisa: true })}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-xs tabular-nums text-[#52657A] dark:text-[#B5CDE0]">
+                    <td className="whitespace-nowrap px-3 py-3.5 text-xs tabular-nums text-[#52627A] dark:text-[#94A3B8]">
                       {formatDateIST(b.bookingDate)}
                     </td>
                     <td className="whitespace-nowrap py-3.5 pl-3 pr-5">
@@ -116,7 +116,7 @@ export function BookingsTab({
             </table>
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#DCEAF4] px-5 py-3 text-xs text-[#52657A] dark:border-[#1F496B] dark:text-[#B5CDE0]">
+          <div className="flex items-center justify-between border-t border-[#E6ECF5] px-5 py-3 text-xs tabular-nums text-[#52627A] dark:border-[#1E2B45] dark:text-[#94A3B8]">
             <span>
               Page {data.page} of {data.totalPages} ({data.total} {showFilter} bookings · 10/page)
             </span>
@@ -125,7 +125,7 @@ export function BookingsTab({
                 type="button"
                 disabled={page <= 1}
                 onClick={() => onChangePage(page - 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#DCEAF4] px-2.5 py-1 font-semibold text-[#263746] disabled:opacity-45 dark:border-[#1F496B] dark:text-[#EAF5FC]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#E6ECF5] px-2.5 py-1 font-semibold text-[#0F172A] disabled:opacity-45 dark:border-[#1E2B45] dark:text-[#EAF0FA]"
               >
                 <ChevronLeft className="h-3.5 w-3.5" /> Prev
               </button>
@@ -133,7 +133,7 @@ export function BookingsTab({
                 type="button"
                 disabled={page >= data.totalPages}
                 onClick={() => onChangePage(page + 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#DCEAF4] px-2.5 py-1 font-semibold text-[#263746] disabled:opacity-45 dark:border-[#1F496B] dark:text-[#EAF5FC]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#E6ECF5] px-2.5 py-1 font-semibold text-[#0F172A] disabled:opacity-45 dark:border-[#1E2B45] dark:text-[#EAF0FA]"
               >
                 Next <ChevronRight className="h-3.5 w-3.5" />
               </button>

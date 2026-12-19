@@ -75,21 +75,21 @@ export function VendorFilters({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-white/70 bg-white/95 p-4 shadow-card backdrop-blur-sm dark:border-white/10 dark:bg-[#111C2E]/95">
+      <div className="rounded-2xl border border-[#E6ECF5] bg-white p-4 shadow-card dark:border-[#1E2B45] dark:bg-[#121B2E]">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="relative sm:col-span-2 lg:col-span-1">
               <label htmlFor="vendor-search-input" className="sr-only">
                 Search vendors by business name, VIN, phone, or email
               </label>
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52657A]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52627A]" />
               <input
                 id="vendor-search-input"
                 type="search"
                 value={searchInput}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search name, VIN, phone, email..."
-                className="w-full rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] py-2 pl-9 pr-3 text-sm text-[#263746] placeholder:text-[#52657A] transition focus:border-[#328BCB] focus:bg-white focus:outline-none dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#EAF5FC] dark:placeholder:text-[#9EC6E6]"
+                className="w-full rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-[#52627A] transition focus:border-[#3B5BDB] focus:bg-white focus:outline-none dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#EAF0FA] dark:placeholder:text-[#94A3B8]"
               />
             </div>
 
@@ -101,7 +101,7 @@ export function VendorFilters({
                 id="vendor-status-filter"
                 value={status}
                 onChange={(e) => onStatusChange(e.target.value)}
-                className="w-full rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] px-3 py-2 text-sm text-[#263746] transition focus:border-[#328BCB] focus:bg-white focus:outline-none dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#EAF5FC]"
+                className="w-full rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] px-3 py-2 text-sm text-[#0F172A] transition focus:border-[#3B5BDB] focus:bg-white focus:outline-none dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#EAF0FA]"
               >
                 <option value="all">Status: All Vendors</option>
                 <option value="active">Status: Active</option>
@@ -119,7 +119,7 @@ export function VendorFilters({
                 id="vendor-treks-filter"
                 value={hasTreks}
                 onChange={(e) => onHasTreksChange(e.target.value)}
-                className="w-full rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] px-3 py-2 text-sm text-[#263746] transition focus:border-[#328BCB] focus:bg-white focus:outline-none dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#EAF5FC]"
+                className="w-full rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] px-3 py-2 text-sm text-[#0F172A] transition focus:border-[#3B5BDB] focus:bg-white focus:outline-none dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#EAF0FA]"
               >
                 <option value="all">Treks: Any Availability</option>
                 <option value="has_treks">Treks: Has Published Treks</option>
@@ -135,7 +135,7 @@ export function VendorFilters({
                 id="vendor-sort-select"
                 value={sort}
                 onChange={(e) => onSortChange(e.target.value)}
-                className="w-full rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] px-3 py-2 text-sm text-[#263746] transition focus:border-[#328BCB] focus:bg-white focus:outline-none dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#EAF5FC]"
+                className="w-full rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] px-3 py-2 text-sm text-[#0F172A] transition focus:border-[#3B5BDB] focus:bg-white focus:outline-none dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#EAF0FA]"
               >
                 <option value="newest">Sort: Newest Joined</option>
                 <option value="oldest">Sort: Oldest Joined</option>
@@ -147,7 +147,7 @@ export function VendorFilters({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 xl:justify-end">
-            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-[#DCEAF4] bg-[#F0F7FC] px-3 py-2 text-xs font-medium text-[#263746] dark:border-[#1F496B] dark:bg-[#0D1A26] dark:text-[#EAF5FC]">
+            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#E6ECF5] bg-[#F3F5FA] px-3 py-2 text-xs font-medium text-[#0F172A] dark:border-[#1E2B45] dark:bg-[#0B1220] dark:text-[#EAF0FA]">
               <input
                 type="checkbox"
                 role="switch"
@@ -158,7 +158,7 @@ export function VendorFilters({
               />
               <span
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                  showTest ? 'bg-[#328BCB]' : 'bg-[#BDD3E4] dark:bg-[#1F496B]'
+                  showTest ? 'bg-[#3B5BDB]' : 'bg-[#CBD5E1] dark:bg-[#1E2B45]'
                 }`}
               >
                 <span
@@ -174,7 +174,7 @@ export function VendorFilters({
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCEAF4] px-3 py-2 text-xs font-semibold text-[#263746] transition hover:bg-[#EAF5FC] dark:border-[#1F496B] dark:text-[#EAF5FC] dark:hover:bg-[#17466B]/40"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6ECF5] px-3 py-2 text-xs font-semibold text-[#0F172A] transition hover:bg-[#F3F5FA] dark:border-[#1E2B45] dark:text-[#EAF0FA] dark:hover:bg-[#1E2B45]/60"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -186,7 +186,7 @@ export function VendorFilters({
               whileTap={{ scale: 0.97 }}
               onClick={onExportCsv}
               disabled={exportState.exporting || totalFiltered === 0}
-              className="btn-alpine-primary inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold tabular-nums text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-alpine-primary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold tabular-nums text-white transition disabled:cursor-not-allowed disabled:opacity-50"
             >
               {exportState.exporting ? (
                 <>
@@ -215,7 +215,7 @@ export function VendorFilters({
             className="flex flex-wrap items-center gap-2 px-1"
             aria-label="Active filters"
           >
-            <span className="text-xs font-medium text-[#52657A] dark:text-[#9EC6E6]">
+            <span className="text-xs font-medium text-[#52627A] dark:text-[#94A3B8]">
               Active filters:
             </span>
             <AnimatePresence>
@@ -231,7 +231,7 @@ export function VendorFilters({
                   transition={{ duration: 0.15 }}
                   onClick={chip.onRemove}
                   aria-label={`Remove ${chip.label} filter`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#B4D8F2] bg-[#EAF5FC] px-2.5 py-1 text-xs font-semibold text-[#17466B] transition hover:bg-[#D9EEFC] dark:border-[#328BCB]/50 dark:bg-[#17466B]/55 dark:text-[#EAF5FC]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#3B5BDB] transition hover:bg-[#DBE4FF] dark:border-[#3B5BDB]/50 dark:bg-[#3B5BDB]/25 dark:text-[#C7D2FE]"
                 >
                   <span>{chip.label}</span>
                   <X className="h-3 w-3" />
@@ -241,7 +241,7 @@ export function VendorFilters({
             <button
               type="button"
               onClick={onResetFilters}
-              className="ml-1 text-xs font-semibold text-[#17466B] underline-offset-2 hover:underline dark:text-[#D9EEFC]"
+              className="ml-1 text-xs font-semibold text-[#3B5BDB] underline-offset-2 hover:underline dark:text-[#C7D2FE]"
             >
               Clear all
             </button>

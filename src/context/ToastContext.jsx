@@ -43,13 +43,13 @@ export function ToastProvider({ children }) {
                 ? 'text-[#177356] bg-[#EBF7F3] dark:bg-emerald-950/60 dark:text-emerald-300'
                 : t.type === 'error'
                 ? 'text-[#B4232A] bg-[#FDEEEF] dark:bg-rose-950/60 dark:text-rose-300'
-                : 'text-[#17466B] bg-[#D9EEFC] dark:bg-[#17466B]/70 dark:text-[#D9EEFC]';
+                : 'text-[#3B5BDB] bg-[#EEF2FF] dark:bg-[#3B5BDB]/30 dark:text-[#C7D2FE]';
             const barColor =
               t.type === 'success'
-                ? 'bg-[#249B76]'
+                ? 'bg-[#16A34A]'
                 : t.type === 'error'
-                ? 'bg-[#E45C62]'
-                : 'bg-[#328BCB]';
+                ? 'bg-[#DC2626]'
+                : 'bg-[#3B5BDB]';
 
             return (
               <motion.div
@@ -65,7 +65,7 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 40, scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                className="pointer-events-auto relative overflow-hidden rounded-xl border border-white/70 bg-white/95 p-3.5 shadow-modal backdrop-blur-md dark:border-white/10 dark:bg-[#111C2E]/95"
+                className="pointer-events-auto relative overflow-hidden rounded-2xl border border-[#E6ECF5] bg-white/95 p-3.5 shadow-modal backdrop-blur-md dark:border-[#1E2B45] dark:bg-[#121B2E]/95"
               >
                 <div className="flex items-start gap-3">
                   <span className={`mt-0.5 rounded-lg p-1.5 ${iconColor}`}>
@@ -73,12 +73,12 @@ export function ToastProvider({ children }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     {t.title && (
-                      <p className="text-xs font-semibold text-[#263746] dark:text-white">
+                      <p className="text-xs font-semibold text-[#0F172A] dark:text-white">
                         {t.title}
                       </p>
                     )}
                     {t.message && (
-                      <p className="mt-0.5 text-xs text-[#52657A] dark:text-[#B5CDE0]">
+                      <p className="mt-0.5 text-xs text-[#52627A] dark:text-[#CBD5E1]">
                         {t.message}
                       </p>
                     )}
@@ -87,7 +87,7 @@ export function ToastProvider({ children }) {
                     type="button"
                     onClick={() => dismissToast(t.id)}
                     aria-label="Dismiss toast"
-                    className="rounded-md p-1 text-[#52657A] transition hover:bg-[#EAF5FC] hover:text-[#263746] dark:text-[#B5CDE0] dark:hover:bg-[#1E2F4A]"
+                    className="rounded-lg p-1 text-[#52627A] transition hover:bg-[#F3F5FA] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:bg-[#1E2B45]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>

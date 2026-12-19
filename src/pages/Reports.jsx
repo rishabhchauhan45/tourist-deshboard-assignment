@@ -55,8 +55,9 @@ export default function Reports() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <WelcomeBanner
+        compact
         photo={DESTINATION_PHOTOS.kanchenjunga.src}
         title="Operational Reports"
         subtitle="Generate non-blocking CSV exports across filtered Indian marketplace datasets."
@@ -66,16 +67,16 @@ export default function Reports() {
         {REPORT_TEMPLATES.map((tpl) => (
           <div
             key={tpl.id}
-            className="flex flex-col justify-between rounded-xl border border-[#DCEAF4] bg-white p-5 shadow-card dark:border-[#1F496B] dark:bg-[#122436]"
+            className="flex flex-col justify-between rounded-2xl border border-[#E6ECF5] bg-white p-5 shadow-card dark:border-[#1E2B45] dark:bg-[#121B2E]"
           >
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D9EEFC] text-[#17466B] dark:bg-[#17466B] dark:text-[#D9EEFC]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#3B5BDB] dark:bg-[#3B5BDB]/25 dark:text-[#C7D2FE]">
                 <FileSpreadsheet className="h-5 w-5" />
               </div>
-              <h2 className="mt-4 font-display text-base font-semibold text-[#263746] dark:text-white">
+              <h2 className="mt-4 font-display text-base font-semibold text-[#0F172A] dark:text-white">
                 {tpl.title}
               </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#52657A] dark:text-[#B5CDE0]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#52627A] dark:text-[#94A3B8]">
                 {tpl.description}
               </p>
             </div>
@@ -84,7 +85,7 @@ export default function Reports() {
               type="button"
               disabled={downloadingId === tpl.id}
               onClick={() => handleGenerate(tpl)}
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E6FA8] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#17466B] disabled:opacity-50"
+              className="btn-alpine-primary mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white transition disabled:opacity-50"
             >
               {completedId === tpl.id ? (
                 <>

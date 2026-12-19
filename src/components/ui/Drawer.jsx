@@ -53,22 +53,22 @@ export function Drawer({ open, onClose, title, subtitle, children }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 340, damping: 32 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/70 bg-white/95 shadow-modal backdrop-blur-md outline-none dark:border-white/10 dark:bg-[#111C2E]/95"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E6ECF5] bg-white/95 shadow-modal backdrop-blur-md outline-none dark:border-[#1E2B45] dark:bg-[#121B2E]/95"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#DCEAF4] px-5 py-4 dark:border-[#1E2F4A]">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E6ECF5] px-5 py-4 dark:border-[#1E2B45]">
               <div className="min-w-0">
-                <h2 id="drawer-heading" className="truncate font-display text-base font-semibold text-[#263746] dark:text-white">
+                <h2 id="drawer-heading" className="truncate font-display text-base font-semibold text-[#0F172A] dark:text-white">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-0.5 truncate text-xs text-[#52657A] dark:text-[#B5CDE0]">{subtitle}</p>
+                  <p className="mt-0.5 truncate text-xs text-[#52627A] dark:text-[#CBD5E1]">{subtitle}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="rounded-lg p-1.5 text-[#52657A] transition hover:bg-[#EAF5FC] hover:text-[#263746] active:scale-95 dark:text-[#B5CDE0] dark:hover:bg-[#1E2F4A]"
+                className="rounded-xl p-1.5 text-[#52627A] transition hover:bg-[#F3F5FA] hover:text-[#0F172A] active:scale-95 dark:text-[#CBD5E1] dark:hover:bg-[#1E2B45]"
               >
                 <X className="h-5 w-5" />
               </button>

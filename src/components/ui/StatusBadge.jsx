@@ -18,8 +18,8 @@ const STATUS_STYLES = {
   },
   banned: {
     label: 'Banned',
-    pill: 'bg-[#EAF5FC] text-[#263746] border-[#C7DFF0] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
-    dot: 'bg-[#263746] dark:bg-slate-400',
+    pill: 'bg-[#F3F5FA] text-[#334155] border-[#CBD5E1] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+    dot: 'bg-[#334155] dark:bg-slate-400',
   },
   PAID: {
     label: 'Paid',
@@ -28,8 +28,8 @@ const STATUS_STYLES = {
   },
   PROCESSING: {
     label: 'Processing',
-    pill: 'bg-[#D9EEFC] text-[#17466B] border-[#B4D8F2] dark:bg-[#17466B]/50 dark:text-[#D9EEFC] dark:border-[#328BCB]/50',
-    dot: 'bg-[#328BCB]',
+    pill: 'bg-[#EEF2FF] text-[#3B5BDB] border-[#C7D2FE] dark:bg-[#3B5BDB]/25 dark:text-[#C7D2FE] dark:border-[#3B5BDB]/50',
+    dot: 'bg-[#3B5BDB]',
   },
   FAILED: {
     label: 'Failed',
@@ -78,8 +78,8 @@ const STATUS_STYLES = {
   },
   COMPLETED: {
     label: 'Completed',
-    pill: 'bg-[#D9EEFC] text-[#17466B] border-[#B4D8F2] dark:bg-[#17466B]/50 dark:text-[#D9EEFC] dark:border-[#328BCB]/50',
-    dot: 'bg-[#328BCB]',
+    pill: 'bg-[#EEF2FF] text-[#3B5BDB] border-[#C7D2FE] dark:bg-[#3B5BDB]/25 dark:text-[#C7D2FE] dark:border-[#3B5BDB]/50',
+    dot: 'bg-[#3B5BDB]',
   },
   CANCELLED_REFUNDED: {
     label: 'Cancelled',
@@ -91,8 +91,8 @@ const STATUS_STYLES = {
 export function StatusBadge({ status, customLabel, size = 'sm', pulse = false }) {
   const cfg = STATUS_STYLES[status] || {
     label: String(status || 'Unknown'),
-    pill: 'bg-[#EAF5FC] text-[#263746] border-[#DCEAF4] dark:bg-[#122436] dark:text-[#EAF5FC] dark:border-[#1F496B]',
-    dot: 'bg-[#52657A]',
+    pill: 'bg-[#F3F5FA] text-[#0F172A] border-[#E6ECF5] dark:bg-[#121B2E] dark:text-[#EAF0FA] dark:border-[#1E2B45]',
+    dot: 'bg-[#52627A]',
   };
 
   const sizeClass = size === 'md' ? 'px-3 py-1 text-xs' : 'px-2.5 py-0.5 text-[11px]';
